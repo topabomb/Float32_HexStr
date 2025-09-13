@@ -1,0 +1,22 @@
+# IDE and environment specific
+.vscode/
+.idea/
+venv/
+
+# Node.js dependencies
+node_modules/
+package-lock.json
+
+# Python build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+
+# C/C++ build artifacts
+c/bin/
+c/obj/

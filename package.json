@@ -1,0 +1,33 @@
+{
+  "name": "float32-hex-converter",
+  "version": "1.0.0",
+  "description": "Cross-language float32 to hexadecimal string conversion library for C and Python",
+  "scripts": {
+    "setup:c": "setup-c.bat",
+    "setup:python": "setup-python.bat",
+    "setup:all": "npm run setup:c && npm run setup:python",
+    "generate:test_vectors": "python generate_test_data.py",
+    "c:build": "call setup-c.bat && cd c && call build-all.bat",
+    "c:test": "call setup-c.bat && cd c && call test.bat",
+    "c:examples": "call setup-c.bat && cd c && call example.bat",
+    "c:clean": "if exist c\\bin rmdir /s /q c\\bin && if exist c\\obj rmdir /s /q c\\obj",
+    "c:all": "npm run c:build && npm run c:test && npm run c:examples && npm run c:clean",
+    "python:test": "python -m pytest",
+    "test:cross-language": "pytest test_cross_language.py",
+    "test:all": "npm run generate:test_vectors && npm run c:test && npm run python:test && npm run test:cross-language && npm run c:clean"
+  },
+  "keywords": [
+    "float32",
+    "hexadecimal",
+    "conversion",
+    "c",
+    "python",
+    "ieee754"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
